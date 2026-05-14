@@ -1,0 +1,71 @@
+{
+  "$schema": "https://www.getbifrost.ai/schema",
+  "providers": {
+    "openai": {
+      "keys": [
+        {
+          "name": "primary",
+          "value": "env.OPENAI_API_KEY",
+          "models": ["*"],
+          "weight": 1.0
+        }
+      ]
+    },
+    "anthropic": {
+      "keys": [
+        {
+          "name": "primary",
+          "value": "env.ANTHROPIC_API_KEY",
+          "models": ["*"],
+          "weight": 1.0
+        }
+      ]
+    }
+  },
+  "vector_store": {
+    "enabled": true,
+    "type": "qdrant",
+    "config": {
+      "host": "qdrant",
+      "port": 6334,
+      "use_tls": false
+    }
+  },
+  "mcp": {
+    "client_configs": [
+      {
+        "client_id": "deepwiki",
+        "name": "deepwiki",
+        "connection_type": "http",
+        "connection_string": "https://mcp.deepwiki.com/mcp",
+        "auth_type": "none",
+        "tools_to_execute": ["*"]
+      }
+    ]
+  },
+  "plugins": [
+    {
+      "name": "otel",
+      "enabled": true,
+      "config": {
+        "service_name": "bifrost",
+        "collector_url": "jaeger:4317",
+        "trace_type": "genai_extension",
+        "protocol": "grpc"
+      }
+    },
+    {
+      "name": "semantic_cache",
+      "enabled": true,
+      "config": {
+        "provider": "openai",
+        "embedding_model": "text-embedding-3-small",
+        "dimension": 1536,
+        "threshold": 0.85,
+        "ttl": "5m",
+        "cache_by_model": true,
+        "cache_by_provider": true
+      }
+    }
+  ]
+}

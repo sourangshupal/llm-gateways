@@ -20,3 +20,8 @@ latency_comparison.png
 gateway_radar_chart.png
 benchmark_results.csv
 cost_analysis.csv
+split_notebooks.py
+llm_gateway_comparison_notebook_plan.md
+llm_gateway_comparison.ipynb
+build_notebook.py
+MCP_FIXES.md
